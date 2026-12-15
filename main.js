@@ -7,12 +7,15 @@ const BLACK_KEYS = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
 const BPM = 120;
 const STEP_TIME = 60 / BPM / 4;
 const notes = [];
+let playStartTime = 0;
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 document.getElementById('play-btn').addEventListener('click', function() {
     audioContext.resume();
     const startTime = audioContext.currentTime + 0.1;
+    playStartTime = startTime;
+    requestAnimationFrame(animate);
     for (const note of notes) {
         playNote(note.row, startTime + note.col * STEP_TIME);
     }
@@ -56,6 +59,18 @@ function drawPlayhead(x) {
     ctx.moveTo(x, 0);
     ctx.lineTo(x, canvas.height);
     ctx.stroke();
+}
+
+function animate() {
+    const elapsed = audioContext.currentTime - playStartTime;
+    const x = KEYS_WIDTH + (elapsed / STEP_TIME) * CELL_WIDTH;
+    render();
+    drawPlayhead(x);
+    if (elapsed < COLS * STEP_TIME) {
+        requestAnimationFrame(animate);
+    } else {
+        render();
+    }
 }
 
 function render() {
