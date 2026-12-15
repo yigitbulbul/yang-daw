@@ -50,8 +50,17 @@ function pausePlayback() {
     render();
 }
 
+function togglePause() {
+    if (isPlaying) {
+        pausePlayback();
+    } else {
+        startPlayback();
+    }
+}
+
 document.getElementById('play-btn').addEventListener('click', startPlayback);
 document.getElementById('stop-btn').addEventListener('click', stopPlayback);
+document.getElementById('pause-btn').addEventListener('click', togglePause)
 
 document.addEventListener('keydown', function(e) {
     if (e.code === 'Space') {
