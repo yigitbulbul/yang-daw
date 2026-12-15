@@ -9,16 +9,19 @@ const STEP_TIME = 60 / BPM / 4;
 const notes = [];
 let playStartTime = 0;
 let isPlaying = false;
+const activeOscs = [];
+let animId = 0;
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 document.getElementById('play-btn').addEventListener('click', function() {
-    if (isPlaying) return;
+    stopAllNotes();
+    cancelAnimationFrame(animId);
     isPlaying = true;
     audioContext.resume();
     const startTime = audioContext.currentTime + 0.1;
     playStartTime = startTime;
-    requestAnimationFrame(animate);
+    animId = requestAnimationFrame(animate);
     for (const note of notes) {
         playNote(note.row, startTime + note.col * STEP_TIME);
     }
@@ -70,7 +73,7 @@ function animate() {
     render();
     drawPlayhead(x);
     if (elapsed < COLS * STEP_TIME) {
-        requestAnimationFrame(animate);
+        animId = requestAnimationFrame(animate);
     } else {
         isPlaying = false;
         render();
@@ -97,6 +100,14 @@ function playNote(row, startTime) {
     osc.connect(audioContext.destination);
     osc.start(startTime);
     osc.stop(startTime + STEP_TIME);
+    activeOscs.push(osc);
+}
+
+function stopAllNotes() {
+    for (const osc of activeOscs) {
+        osc.stop();
+    }
+    activeOscs.length = 0;
 }
 
 function getCell(e) {
