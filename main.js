@@ -12,11 +12,10 @@ const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 document.getElementById('play-btn').addEventListener('click', function() {
     audioContext.resume();
-    const oscillator = audioContext.createOscillator();
-    oscillator.frequency.value = 440; // A4 note
-    oscillator.connect(audioContext.destination);
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.5); // Play for 0.5 second
+    const startTime = audioContext.currentTime + 0.1;
+    for (const note of notes) {
+        playNote(note.row, startTime + note.col * STEP_TIME);
+    }
 });
 
 function drawGrid() {
