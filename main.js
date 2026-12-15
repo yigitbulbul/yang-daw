@@ -7,13 +7,17 @@ const BLACK_KEYS = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
 const BPM = 120;
 const STEP_TIME = 60 / BPM / 4;
 const notes = [];
+const activeOscs = [];
+
 let playStartTime = 0;
 let isPlaying = false;
-const activeOscs = [];
 let animId = 0;
+let playheadX = KEYS_WIDTH;
+
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
+
 document.getElementById('play-btn').addEventListener('click', function() {
     stopAllNotes();
     cancelAnimationFrame(animId);
@@ -31,6 +35,7 @@ document.getElementById('stop-btn').addEventListener('click', function() {
     stopAllNotes();
     cancelAnimationFrame(animId);
     isPlaying = false;
+    playheadX = KEYS_WIDTH;
     render();
 });
 
@@ -77,12 +82,13 @@ function drawPlayhead(x) {
 function animate() {
     const elapsed = audioContext.currentTime - playStartTime;
     const x = KEYS_WIDTH + (elapsed / STEP_TIME) * CELL_WIDTH;
+    playheadX = Math.max(KEYS_WIDTH, x);
     render();
-    drawPlayhead(x);
     if (elapsed < COLS * STEP_TIME) {
         animId = requestAnimationFrame(animate);
     } else {
         isPlaying = false;
+        playheadX = KEYS_WIDTH;
         render();
     }
 }
@@ -90,6 +96,8 @@ function animate() {
 function render() {
     drawGrid();
     drawNotes();
+    drawPlayhead(playheadX);
+
 }
 
 function rowToMIDI(row) {
