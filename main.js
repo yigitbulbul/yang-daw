@@ -6,6 +6,8 @@ const KEYS_WIDTH = 60;
 const BLACK_KEYS = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
 const BPM = 120;
 const STEP_TIME = 60 / BPM / 4;
+const LOOP_LENGTH = COLS * STEP_TIME;
+
 const notes = [];
 const activeOscs = [];
 
@@ -26,9 +28,13 @@ function startPlayback() {
     const startTime = audioContext.currentTime + 0.1;
     playStartTime = startTime - pauseOffset;
     animId = requestAnimationFrame(animate);
+    scheduleNotes(pauseOffset);
+}
+
+function scheduleNotes(offset) {
     for (const note of notes) {
         const noteTime = note.col * STEP_TIME;
-        if (noteTime < pauseOffset) continue;
+        if (noteTime < offset) continue;
         playNote(note.row, playStartTime + noteTime);
     }
 }
@@ -126,7 +132,7 @@ function animate() {
     const x = KEYS_WIDTH + (elapsed / STEP_TIME) * CELL_WIDTH;
     playheadX = Math.max(KEYS_WIDTH, x);
     render();
-    if (elapsed < COLS * STEP_TIME) {
+    if (elapsed < LOOP_LENGTH) {
         animId = requestAnimationFrame(animate);
     } else {
         stopPlayback();
