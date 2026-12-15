@@ -162,6 +162,10 @@ function playNote(row, startTime) {
     osc.start(startTime);
     osc.stop(startTime + STEP_TIME);
     activeOscs.push(osc);
+    osc.onended = function () {
+        const i =activeOscs.indexOf(osc);
+        if (i !== -1) activeOscs.splice(i, 1);
+    };
 }
 
 function stopAllNotes() {
