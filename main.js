@@ -38,13 +38,22 @@ function stopPlayback() {
     render();
 }
 
+function pausePlayback() {
+    stopAllNotes();
+    cancelAnimationFrame(animId);
+    isPlaying = false;
+    render();
+}
+
 document.getElementById('play-btn').addEventListener('click', startPlayback);
 document.getElementById('stop-btn').addEventListener('click', stopPlayback);
 
 document.addEventListener('keydown', function(e) {
     if (e.code === 'Space') {
         e.preventDefault();
-        if (isPlaying) {
+        if (e.ctrlKey && isPlaying) {
+            pausePlayback();
+        } else if (isPlaying) {
             stopPlayback();
         } else {
             startPlayback();
