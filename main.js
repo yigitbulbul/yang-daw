@@ -1,4 +1,12 @@
+const ROWS = 24;
+const COLS = 32;
+const CELL_WIDTH = 22;
+const CELL_HEIGHT = 20;
+const KEYS_WIDTH = 60;
+const BLACK_KEYS = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+const canvas = document.getElementById('piano-roll');
+const ctx = canvas.getContext('2d');
 document.getElementById('play-btn').addEventListener('click', function() {
     const oscillator = audioContext.createOscillator();
     oscillator.frequency.value = 440; // A4 note
@@ -6,3 +14,24 @@ document.getElementById('play-btn').addEventListener('click', function() {
     oscillator.start();
     oscillator.stop(audioContext.currentTime + 0.5); // Play for 0.5 second
 });
+
+function drawGrid() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let row = 0; row < ROWS; row++) {
+        ctx.fillStyle = BLACK_KEYS.includes(row % 12) ? '#222' : '#ddd';
+        ctx.fillRect(0, row * CELL_HEIGHT, KEYS_WIDTH, CELL_HEIGHT);
+        for (let col = 0; col < COLS; col++) {
+            ctx.strokeStyle = '#333';
+            col % 4 === 0 ? ctx.lineWidth = 2 : ctx.lineWidth = 1;
+            if (BLACK_KEYS.includes(row % 12)) {
+                ctx.fillStyle = '#1f1f26';
+            } else {
+                ctx.fillStyle = '#2a2a33';
+            }
+            ctx.fillRect(KEYS_WIDTH + col * CELL_WIDTH, row * CELL_HEIGHT, CELL_WIDTH, CELL_HEIGHT);
+            ctx.strokeRect(KEYS_WIDTH + col * CELL_WIDTH, row * CELL_HEIGHT, CELL_WIDTH, CELL_HEIGHT);
+        }
+    }
+}
+
+drawGrid();
