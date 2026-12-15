@@ -13,20 +13,23 @@ let playStartTime = 0;
 let isPlaying = false;
 let animId = 0;
 let playheadX = KEYS_WIDTH;
+let pauseOffset = 0;
 
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 
 function startPlayback() {
-    stopPlayback();
+    if (isPlaying) stopPlayback();
     isPlaying = true;
     audioContext.resume();
     const startTime = audioContext.currentTime + 0.1;
-    playStartTime = startTime;
+    playStartTime = startTime - pauseOffset;
     animId = requestAnimationFrame(animate);
     for (const note of notes) {
-        playNote(note.row, startTime + note.col * STEP_TIME);
+        const noteTime = note.col * STEP_TIME;
+        if (noteTime < pauseOffset) continue;
+        playNote(note.row, playStartTime + noteTime);
     }
 }
 
@@ -34,11 +37,13 @@ function stopPlayback() {
     stopAllNotes();
     cancelAnimationFrame(animId);
     isPlaying = false;
-    playheadX = KEYS_WIDTH;
+    playheadX = KEYS_WIDTH
+    pauseOffset = 0;
     render();
 }
 
 function pausePlayback() {
+    pauseOffset = audioContext.currentTime - playStartTime;
     stopAllNotes();
     cancelAnimationFrame(animId);
     isPlaying = false;
