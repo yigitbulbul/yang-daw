@@ -64,6 +64,14 @@ function rowToFreq(row) {
     return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
+function playNote(row, startTime) {
+    const osc = audioContext.createOscillator();
+    osc.frequency.value = rowToFreq(row);
+    osc.connect(audioContext.destination);
+    osc.start(startTime);
+    osc.stop(startTime + STEP_TIME);
+}
+
 function getCell(e) {
     const col = Math.floor((e.offsetX - KEYS_WIDTH) / CELL_WIDTH);
     const row = Math.floor(e.offsetY / CELL_HEIGHT);
