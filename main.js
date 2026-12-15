@@ -4,11 +4,14 @@ const CELL_WIDTH = 22;
 const CELL_HEIGHT = 20;
 const KEYS_WIDTH = 60;
 const BLACK_KEYS = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
+const BPM = 120;
+const STEP_TIME = 60 / BPM / 4;
 const notes = [];
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 document.getElementById('play-btn').addEventListener('click', function() {
+    audioContext.resume();
     const oscillator = audioContext.createOscillator();
     oscillator.frequency.value = 440; // A4 note
     oscillator.connect(audioContext.destination);
