@@ -41,6 +41,23 @@ function stopPlayback() {
 document.getElementById('play-btn').addEventListener('click', startPlayback);
 document.getElementById('stop-btn').addEventListener('click', stopPlayback);
 
+document.addEventListener('keydown', function(e) {
+    if (e.code === 'Space') {
+        e.preventDefault();
+        if (isPlaying) {
+            stopPlayback();
+        } else {
+            startPlayback();
+        }
+    }
+});
+
+document.addEventListener('keyup', function(e) {
+    if (e.code === 'Space') {
+        e.preventDefault();
+    }
+});
+
 function drawGrid() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let row = 0; row < ROWS; row++) {
