@@ -4,6 +4,7 @@ const CELL_WIDTH = 22;
 const CELL_HEIGHT = 20;
 const KEYS_WIDTH = 60;
 const BLACK_KEYS = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
+const notes = [];
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
@@ -34,4 +35,45 @@ function drawGrid() {
     }
 }
 
-drawGrid();
+function drawNotes() {
+    ctx.fillStyle = '#121de2ff';
+    for (const note of notes) {
+        ctx.fillRect(
+            KEYS_WIDTH + note.col * CELL_WIDTH,
+            note.row * CELL_HEIGHT,
+            CELL_WIDTH,
+            CELL_HEIGHT
+        );
+    }
+}
+
+function render() {
+    drawGrid();
+    drawNotes();
+}
+
+function getCell(e) {
+    const col = Math.floor((e.offsetX - KEYS_WIDTH) / CELL_WIDTH);
+    const row = Math.floor(e.offsetY / CELL_HEIGHT);
+    return {row: row, col: col };
+}
+
+canvas.addEventListener('click', function (e) {
+    const cell = getCell(e);
+    if (cell.col < 0) return;
+    const i = notes.findIndex(n => n.row === cell.row && n.col === cell.col);
+    if (i !== -1) return;
+    notes.push(cell);
+    render();
+});
+
+canvas.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    const cell = getCell(e);
+    const i = notes.findIndex(n => n.row === cell.row && n.col === cell.col);
+    if (i !== -1) {
+        notes.splice(i, 1);
+    }
+    render();
+});
+render();
