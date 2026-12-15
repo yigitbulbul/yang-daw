@@ -18,9 +18,8 @@ const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 
-document.getElementById('play-btn').addEventListener('click', function() {
-    stopAllNotes();
-    cancelAnimationFrame(animId);
+function startPlayback() {
+    stopPlayback();
     isPlaying = true;
     audioContext.resume();
     const startTime = audioContext.currentTime + 0.1;
@@ -29,15 +28,18 @@ document.getElementById('play-btn').addEventListener('click', function() {
     for (const note of notes) {
         playNote(note.row, startTime + note.col * STEP_TIME);
     }
-});
+}
 
-document.getElementById('stop-btn').addEventListener('click', function() {
+function stopPlayback() {
     stopAllNotes();
     cancelAnimationFrame(animId);
     isPlaying = false;
     playheadX = KEYS_WIDTH;
     render();
-});
+}
+
+document.getElementById('play-btn').addEventListener('click', startPlayback);
+document.getElementById('stop-btn').addEventListener('click', stopPlayback);
 
 function drawGrid() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
