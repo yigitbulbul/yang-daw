@@ -120,9 +120,7 @@ function animate() {
     if (elapsed < COLS * STEP_TIME) {
         animId = requestAnimationFrame(animate);
     } else {
-        isPlaying = false;
-        playheadX = KEYS_WIDTH;
-        render();
+        stopPlayback();
     }
 }
 
