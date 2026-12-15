@@ -8,10 +8,13 @@ const BPM = 120;
 const STEP_TIME = 60 / BPM / 4;
 const notes = [];
 let playStartTime = 0;
+let isPlaying = false;
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
 document.getElementById('play-btn').addEventListener('click', function() {
+    if (isPlaying) return;
+    isPlaying = true;
     audioContext.resume();
     const startTime = audioContext.currentTime + 0.1;
     playStartTime = startTime;
@@ -69,6 +72,7 @@ function animate() {
     if (elapsed < COLS * STEP_TIME) {
         requestAnimationFrame(animate);
     } else {
+        isPlaying = false;
         render();
     }
 }
