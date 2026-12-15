@@ -132,11 +132,11 @@ function animate() {
     const x = KEYS_WIDTH + (elapsed / STEP_TIME) * CELL_WIDTH;
     playheadX = Math.max(KEYS_WIDTH, x);
     render();
-    if (elapsed < LOOP_LENGTH) {
-        animId = requestAnimationFrame(animate);
-    } else {
-        stopPlayback();
+    if (elapsed >= LOOP_LENGTH) {
+        playStartTime = playStartTime + LOOP_LENGTH;
+        scheduleNotes(0);
     }
+    animId = requestAnimationFrame(animate);
 }
 
 function render() {
