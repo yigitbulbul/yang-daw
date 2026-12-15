@@ -19,12 +19,12 @@ document.getElementById('play-btn').addEventListener('click', function() {
 function drawGrid() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let row = 0; row < ROWS; row++) {
-        ctx.fillStyle = BLACK_KEYS.includes(row % 12) ? '#222' : '#ddd';
+        ctx.fillStyle = BLACK_KEYS.includes(rowToMIDI(row) % 12) ? '#222' : '#ddd';
         ctx.fillRect(0, row * CELL_HEIGHT, KEYS_WIDTH, CELL_HEIGHT);
         for (let col = 0; col < COLS; col++) {
             ctx.strokeStyle = '#333';
             col % 4 === 0 ? ctx.lineWidth = 2 : ctx.lineWidth = 1;
-            if (BLACK_KEYS.includes(row % 12)) {
+            if (BLACK_KEYS.includes(rowToMIDI(row) % 12)) {
                 ctx.fillStyle = '#1f1f26';
             } else {
                 ctx.fillStyle = '#2a2a33';
@@ -52,6 +52,15 @@ function render() {
     drawNotes();
 }
 
+function rowToMIDI(row) {
+    return 48 + (ROWS - 1 - row);
+}
+
+function rowToFreq(row) {
+    const midi = rowToMIDI(row);
+    return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
 function getCell(e) {
     const col = Math.floor((e.offsetX - KEYS_WIDTH) / CELL_WIDTH);
     const row = Math.floor(e.offsetY / CELL_HEIGHT);
@@ -60,7 +69,7 @@ function getCell(e) {
 
 canvas.addEventListener('click', function (e) {
     const cell = getCell(e);
-    if (cell.col < 0) return;
+    if (cell.col < 0 || cell.col >= COLS) return;
     const i = notes.findIndex(n => n.row === cell.row && n.col === cell.col);
     if (i !== -1) return;
     notes.push(cell);
