@@ -49,6 +49,15 @@ function drawNotes() {
     }
 }
 
+function drawPlayhead(x) {
+    ctx.strokeStyle = '#ff4d4d';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, canvas.height);
+    ctx.stroke();
+}
+
 function render() {
     drawGrid();
     drawNotes();
