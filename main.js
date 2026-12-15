@@ -27,6 +27,13 @@ document.getElementById('play-btn').addEventListener('click', function() {
     }
 });
 
+document.getElementById('stop-btn').addEventListener('click', function() {
+    stopAllNotes();
+    cancelAnimationFrame(animId);
+    isPlaying = false;
+    render();
+});
+
 function drawGrid() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let row = 0; row < ROWS; row++) {
