@@ -73,8 +73,10 @@ function togglePause() {
 function updateTransport() {
     if (isPlaying) {
         playBtn.textContent = '⏸';
+        playBtn.classList.add('active');
     } else {
         playBtn.textContent = '▶';
+        playBtn.classList.remove('active');
     }
 }
 

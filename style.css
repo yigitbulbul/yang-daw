@@ -30,3 +30,6 @@ canvas {
 #transport button:hover {
     background-color: #4a4a55;
 }
+#transport button.active {
+    color: #9b6bff;
+}
