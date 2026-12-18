@@ -5,4 +5,28 @@ body {
 canvas {
     background-color: #1e1e24;
     border: 1px solid #333;
+    display: block;
+}
+#transport {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background-color: #2a2a33;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    width: fit-content;
+}
+#transport button {
+    background-color: #3a3a44;
+    color: #eeeeee;
+    border: none;
+    border-radius: 4px;
+    width: 36px;
+    height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+}
+#transport button:hover {
+    background-color: #4a4a55;
 }
