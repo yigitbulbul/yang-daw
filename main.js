@@ -21,6 +21,7 @@ let soundStartTime = 0;
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
 const ctx = canvas.getContext('2d');
+const playBtn = document.getElementById('play-btn');
 
 function startPlayback() {
     if (isPlaying) stopPlayback();
@@ -31,6 +32,7 @@ function startPlayback() {
     soundStartTime = startTime;
     animId = requestAnimationFrame(animate);
     scheduleNotes(pauseOffset);
+    updateTransport();
 }
 
 function scheduleNotes(offset) {
@@ -47,6 +49,7 @@ function stopPlayback() {
     isPlaying = false;
     playheadX = KEYS_WIDTH;
     pauseOffset = 0;
+    updateTransport();
     render();
 }
 
@@ -55,6 +58,7 @@ function pausePlayback() {
     stopAllNotes();
     cancelAnimationFrame(animId);
     isPlaying = false;
+    updateTransport();
     render();
 }
 
@@ -63,6 +67,14 @@ function togglePause() {
         pausePlayback();
     } else {
         startPlayback();
+    }
+}
+
+function updateTransport() {
+    if (isPlaying) {
+        playBtn.textContent = '⏸';
+    } else {
+        playBtn.textContent = '▶';
     }
 }
 
