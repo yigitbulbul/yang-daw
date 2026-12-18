@@ -16,6 +16,7 @@ let isPlaying = false;
 let animId = 0;
 let playheadX = KEYS_WIDTH;
 let pauseOffset = 0;
+let soundStartTime = 0;
 
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const canvas = document.getElementById('piano-roll');
@@ -27,6 +28,7 @@ function startPlayback() {
     audioContext.resume();
     const startTime = audioContext.currentTime + 0.1;
     playStartTime = startTime - pauseOffset;
+    soundStartTime = startTime;
     animId = requestAnimationFrame(animate);
     scheduleNotes(pauseOffset);
 }
@@ -43,7 +45,7 @@ function stopPlayback() {
     stopAllNotes();
     cancelAnimationFrame(animId);
     isPlaying = false;
-    playheadX = KEYS_WIDTH
+    playheadX = KEYS_WIDTH;
     pauseOffset = 0;
     render();
 }
@@ -64,9 +66,8 @@ function togglePause() {
     }
 }
 
-document.getElementById('play-btn').addEventListener('click', startPlayback);
+document.getElementById('play-btn').addEventListener('click', togglePause);
 document.getElementById('stop-btn').addEventListener('click', stopPlayback);
-document.getElementById('pause-btn').addEventListener('click', togglePause)
 
 document.addEventListener('keydown', function(e) {
     if (e.code === 'Space') {
@@ -128,6 +129,10 @@ function drawPlayhead(x) {
 }
 
 function animate() {
+    if (audioContext.currentTime < soundStartTime) {
+        animId = requestAnimationFrame(animate);
+        return;
+    }
     const elapsed = audioContext.currentTime - playStartTime;
     const x = KEYS_WIDTH + (elapsed / STEP_TIME) * CELL_WIDTH;
     playheadX = Math.max(KEYS_WIDTH, x);
